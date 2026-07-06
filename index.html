@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/jpg" href="images/dalogo.jpg">
+
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dekuAnime</title>
+    <h1 class="deku-heading">
+        <span class="deku">Deku</span>Anime
+    </h1>
+    <style>
+        .deku-heading {
+            font-family: 'outfit',sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin: 0;
+        }
+        .deku-heading .deku {
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+
+        }
+        body { font-family: sans-serif; background: #01010e; padding: 20px; }
+        .search-container { text-align: center; margin-bottom: 30px; }
+        
+        /* Dark search bar */
+input[type="text"], input[type="search"] {
+  background: #1a1a1a !important;
+  color: #e5e5e5 !important;
+  border: 1px solid #2a2a2a !important;
+  padding: 12px 20px !important;
+  border-radius: 8px !important;
+  width: 320px !important;
+  font-size: 15px !important;
+  outline: none !important;
+  transition: all 0.2s ease !important;
+}
+
+input[type="text"]::placeholder, 
+input[type="search"]::placeholder {
+  color: #888888 !important;
+}
+
+input[type="text"]:focus, 
+input[type="search"]:focus {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15) !important;
+}
+        
+        
+        body {
+            margin: 0;
+            background: #2020202;
+            background-image: 
+                radial-gradient(circle at 25px 25px,#36205e 2%,transparent 2%),
+                radial-gradient(circle at 75px 75px, #31563d 2%,transparent 1%);
+            background-size: 100px 100px; 
+            
+         }
+
+
+        
+  /* Class to hide cards that don't match */
+        .hidden { display: none; }
+       /* Card container for grid layout */
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+/* Main card */
+.card {
+  background: #1a1a1a !important;
+  border: 1px solid #2a2a2a !important;
+  border-radius: 12px !important;
+  width: 260px !important;
+  overflow: hidden !important;
+  transition: all 0.3s ease !important;
+  cursor: pointer !important;
+}
+
+.card:hover {
+  transform: translateY(-8px) !important;
+  border-color: #10b981 !important;
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.2) !important;
+}
+
+/* Image settlement */
+.card-img {
+  width: 100% !important;
+  height: 340px !important;
+  overflow: hidden !important;
+}
+
+.card-img img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* Name part editing */
+.card-body {
+  background: #222222 !important;
+  padding: 14px 16px !important;
+  color: #e5e5e5 !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  text-transform: capitalize !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.total-column {
+  background: #1a1a1a;
+  color: #00d9a6;
+  padding: 12px 16px;
+  border-left: 3px solid #00d9a6;
+  margin-bottom: 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+#movieCount {
+  color: #fff;
+  margin-left: 5px;
+}
+
+
+.site-footer {
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 40px;
+  border-top: 1px solid #333;
+  color: #666;
+  font-size: 13px;
+}
+
+.tmdb-credit {
+  font-size: 12px;
+  color: #555;
+  margin-top: 8px;
+}
+
+.tmdb-credit a {
+  color: #01b4e4;
+  text-decoration: none;
+}
+
+.tmdb-logo {
+  height: 40px;
+  width: 40px;
+  vertical-align: middle;
+  margin-left: 40px;
+  opacity: 0.9;
+}
+.footer-left {
+  text-align: left;
+}
+        
+    </style>
+<body>
+
+    
+<div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search for a name..." onkeyup="filterCards()">
+    </div>
+<div class="total-column">
+  Total Movies: <span id="moviecount">0</span>
+</div>
+
+    <div class="card-container">
+      <a href="yourname.html" style="text-decoration: none;">
+
+  <div class="card">
+    <div class="card-img">
+      <img src="images/yourname.jpg" alt="Your Name">
+    </div>
+    <div class="card-body">Your Name</div>
+  </div>
+      </a>
+
+      <a href="gravesofthefireflies.html" style="text-decoration: none;">
+
+  <div class="card">
+    <div class="card-img">
+      <img src="images/gravesofthefireflies.jpg" alt="Grave of the Fireflies">
+    </div>
+    <div class="card-body">Grave of the Fireflies</div>
+  </div>
+  </a>
+
+  <a href="perfectblue.html" style="text-decoration: none;">
+
+  <div class="card">
+    <div class="card-img">
+      <img src="images/perfectblue.jpg" alt="Perfect Blue">
+    </div>
+    <div class="card-body">Perfect Blue</div>
+  </div>
+  </a>
+<a href="bubble.html" style="text-decoration: none;">
+  <div class="card">
+    <div class="card-img">
+      <img src="images/bubble.jpg" alt="Bubble">
+    </div>
+    <div class="card-body">Bubble</div>
+  </div>
+</div>
+</a>
+<a href="myonigirl.html" style="text-decoration: none;">
+<div class="card-container">
+  <div class="card">
+    <div class="card-img">
+      <img src="images/myonigirl.jpg" alt="My oni girl">
+    </div>
+    <div class="card-body">My oni girl</div>
+  </div>
+</a>
+
+<a href="5centimeterpersecond.html" style="text-decoration: none;">
+<div class="card">
+    <div class="card-img">
+      <img src="images/5centimeterpersecond.jpg" alt="5 centimeter per second">
+    </div>
+    <div class="card-body">5 centimeter per second</div>
+  </div>
+<a href="colorful.html" style="text-decoration: none;">
+  <div class="card">
+    <div class="card-img">
+      <img src="images/colorful.jpg" alt="colorful">
+    </div>
+    <div class="card-body">colorful</div>
+  </div>
+  </a>
+<a href="flavoursofyouth.html" style="text-decoration: none;">
+  <div class="card">
+    <div class="card-img">
+      <img src="images/flavorsofyouth.jpg" alt="Flavours of youth">
+    </div>
+    <div class="card-body">Flavours of youth</div>
+  </div>
+</a>
+
+<a href="helloworld.html" style="text-decoration: none;">
+<div class="card">
+    <div class="card-img">
+      <img src="images/helloworld.jpg" alt="Hello world">
+    </div>
+    <div class="card-body">Hello world</div>
+  </div>
+  </a>
+
+  <a href="iwanttoeatyourpancreas.html" style="text-decoration: none;">
+  <div class="card">
+    <div class="card-img">
+      <img src="images/iwanttoeatyourpancreas.jpg" alt="I want to eat your pancreas">
+    </div>
+    <div class="card-body">I want to eat your pancreas</div>
+  </div>
+  </a>
+
+  <a href="lookback.html" style="text-decoration: none;">
+  <div class="card">
+    <div class="card-img">
+      <img src="images/lookback.jpg" alt="Look back">
+    </div>
+    <div class="card-body">Look back</div>
+  </div>
+  </a>
+
+  <a href="asilentvoice.html" style="text-decoration: none;">
+  <div class="card">
+    <div class="card-img">
+      <img src="images/silentvoice.jpg" alt="A silent voice">
+    </div>
+    <div class="card-body">A silent voice</div>
+  </div>
+  </a>
+
+  <a href="singabitofharmony.html" style="text-decoration: none;">
+  <div class="card">
+    <div class="card-img">
+      <img src="images/singabitofharmony.jpg" alt="Sing a bit of harmony">
+    </div>
+    <div class="card-body">Sing a bit of harmony</div>
+  </div>
+  </a>
+
+  <a href="suzume.html" style="text-decoration: none;">
+  <div class="card">
+    <div class="card-img">
+      <img src="images/suzume.jpg" alt="Suzume no tojimari">
+    </div>
+    <div class="card-body">Suzume no tojimari</div>
+  </div>
+</a>
+
+<a href="thegardenofwords.html" style="text-decoration: none;">
+  <div class="card">
+    <div class="card-img">
+      <img src="images/thegardenofwords.jpg" alt="The garden of words">
+    </div>
+    <div class="card-body">The garden of words</div>
+  </div>
+  </a>
+
+  <a href="thegirlwholeaptthroughtime.html" style="text-decoration: none;">
+  <div class="card">
+    <div class="card-img">
+      <img src="images/thegirlwholeaptthroughtime.jpg" alt="The girl who leapt through time">
+    </div>
+    <div class="card-body">The girl who leapt through time</div>
+  </div>
+</a>
+
+ <a href="thetunneltosummer.html" style="text-decoration: none;">
+  <div class="card">
+    <div class="card-img">
+      <img src="images/thetunneltosummer.jpg" alt="The tunnel to summer">
+    </div>
+    <div class="card-body">The tunnel to summer,the exit of goodbyes</div>
+  </div>
+  </a>
+
+  <a href="weatheringwithyou.html" style="text-decoration: none;">
+  <div class="card">
+    <div class="card-img">
+      <img src="images/weatheringwithyou.jpg" alt="Weathering with you">
+    </div>
+    <div class="card-body">Weathering with you</div>
+  </div>
+  </a>
+  <a href="Wolf children.html" style="text-decoration: none;">
+  <div class="card">
+    <div class="card-img">
+      <img src="images/wolfchildren.jpg" alt="Wolf children">
+    </div>
+    <div class="card-body">Wolf children</div>
+  </div>
+</a>
+<a href="joseethetigerandthefish.html" style="text-decoration: none;">
+  <div class="card">
+    <div class="card-img">
+      <img src="images/joseethetigerandthefish.jpg" alt="Josee the tiger and the fish">
+    </div>
+    <div class="card-body">Josee the tiger and the fish</div>
+  </div>
+  </a>
+  <a href="tamakolovestory.html" style="text-decoration: none;">
+  <div class="card">
+    <div class="card-img">
+      <img src="images/tamakolovestory.jpg" alt="Tamako love story">
+    </div>
+    <div class="card-body">Tamako love story</div>
+  </div>
+  </a>
+  <a href="thewindrises.html" style="text-decoration: none;">
+  <div class="card">
+    <div class="card-img">
+      <img src="images/thewindrises.jpg" alt="The wind rises">
+    </div>
+    <div class="card-body">The wind rises</div>
+  </div>
+  </a>
+   
+  <a href="toeveryyouilb.html" style="text-decoration: none;">
+  <div class="card">
+  <div class="card-img">
+      <img src="images/toeveryyoui'velovedbefore.jpg" alt="To every you i've loved before">
+    </div>
+    <div class="card-body">To every you i've loved before</div>
+  </div>
+  </a>
+  <a href="tometheonewly.html" style="text-decoration: none;">
+  <div class="card">
+  <div class="card-img">
+      <img src="images/tome,theonewholovedyou.jpg" alt="To me, the one who loved you">
+    </div>
+    <div class="card-body">To me, the one who loved you</div>
+  </div>
+  </a>
+  <a href="wordsbubbleuplikesodapop.html" style="text-decoration: none;">
+  <div class="card">
+    <div class="card-img">
+      <img src="images/wordsbubbleuplikesodapop.jpg" alt="Words bubble up like soda pop">
+    </div>
+    <div class="card-body">Words bubble up like soda pop</div>
+  </div>
+  </a>
+</div>
+
+<script>
+        function filterCards() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.getElementsByClassName('card');
+
+            for (let i = 0; i < cards.length; i++) {
+                const name = cards[i].innerText.toLowerCase();
+                
+                // If the name includes the search text, show it; otherwise, hide it
+                if (name.includes(input)) {
+                    cards[i].classList.remove('hidden');
+                } else {
+                    cards[i].classList.add('hidden');
+                }
+            }
+        }
+
+
+        
+        window.onload = function(){
+          const totalCards = document.querySelectorAll('a > div.card').length;
+          document.getElementById('moviecount').textContent = totalCards;
+        }
+        
+    </script>
+
+
+<footer class="site-footer">
+  <p>© 2026 Deku Anime </p>
+  <p class="tmdb-credit">
+    This product uses the TMDB API but is not endorsed or certified by 
+    <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>.
+  </p>
+  <img src="images/tmdblogo.jpg" 
+       alt="TMDB Logo" class="tmdb-logo">
+  <div class="footer-left">
+    Last updated: 06-07-2026
+    </div>
+</footer>
+
+</body>
+</html>
